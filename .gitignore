@@ -1,0 +1,22 @@
+# Arquivos e pastas ignorados pelo Git
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.db
+*.sqlite3
+.env
+*.env
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
+build/
+dist/
+*.egg-info/
+*.bak
+*.swp
+
+# Ignorar arquivos de configuração do sistema
+OneDriveTemp/

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Início - GOIABA</title>
+    <style>
+        /* --- ESTILO BASE & CORES (Dark Mode Moderno) --- */
+        :root {
+            --bg-color: #1a1a1a; /* Fundo principal escuro */
+            --search-bg: #2c2c2c; /* Fundo da barra de pesquisa */
+            --goiaba-green: #388E3C; /* Verde GOIABA */
+            --goiaba-pink: #FF527D; /* Rosa GOIABA (Destaque) */
+            --text-color: #ffffff;
+            --sub-text-color: #a0a0a0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            /* Centraliza todo o conteúdo na tela (Estilo Dashboard) */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh; 
+            overflow: hidden;
+            flex-direction: column;
+        }
+        
+        /* --- LOGO --- */
+        .logo-container {
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .logo-img {
+            width: 100px; /* Tamanho do ícone */
+            height: 100px;
+            border-radius: 50%;
+            /* Borda ou Sombra vibrante para destaque */
+            box-shadow: 0 0 25px rgba(255, 82, 125, 0.5); /* Sombra Rosa Goiaba */
+            border: 3px solid var(--goiaba-green);
+        }
+
+        h1 {
+            color: var(--goiaba-pink);
+            font-size: 2.5em;
+            margin-top: 10px;
+            font-weight: 300;
+        }
+        
+        /* --- BARRA DE PESQUISA (MODERNA) --- */
+        .search-form {
+            width: 100%;
+            max-width: 650px; /* Ligeiramente mais larga */
+            margin-top: 30px;
+            display: flex; 
+            border-radius: 12px;
+            overflow: hidden; 
+            border: 2px solid transparent;
+            transition: border-color 0.3s;
+        }
+        
+        .search-form:focus-within {
+             /* Destaque quando o usuário clica para digitar */
+            border-color: var(--goiaba-green); 
+        }
+
+        .search-input {
+            flex-grow: 1;
+            padding: 15px 25px;
+            border: none;
+            background-color: var(--search-bg);
+            color: var(--text-color);
+            font-size: 1.1em;
+            outline: none;
+        }
+
+        .search-input::placeholder {
+            color: var(--sub-text-color);
+        }
+
+        .search-button {
+            background-color: var(--goiaba-green);
+            color: var(--text-color);
+            border: none;
+            padding: 15px 25px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            font-size: 1.1em;
+            font-weight: bold;
+        }
+
+        .search-button:hover {
+            background-color: #2C6B30; 
+        }
+    </style>
+</head>
+<body>
+
+    <div class="logo-container">
+        <img src="logo_goiaba.png.png" alt="Logo GOIABA" class="logo-img">
+        <h1>BEM-VINDO AO GOIABA!</h1>
+    </div>
+
+    <form class="search-form" onsubmit="return performSearch()">
+        <input type="text" id="search-term" class="search-input" placeholder="Pesquisar no DuckDuckGo..." autofocus>
+        <button type="submit" class="search-button">
+            🔎 Pesquisar
+        </button>
+    </form>
+
+    <script>
+        // --- JAVASCRIPT: FAZ A PESQUISA AO ENVIAR O FORMULÁRIO ---
+        function performSearch() {
+            const term = document.getElementById('search-term').value.trim();
+            if (term) {
+                // Monta a URL de pesquisa do DuckDuckGo
+                const searchUrl = 'https://duckduckgo.com/?q=' + encodeURIComponent(term);
+                
+                // MUDANÇA CHAVE: Redireciona a aba para a URL de pesquisa.
+                window.location.href = searchUrl;
+            }
+            return false; // Previne o envio padrão (refresh da página)
+        }
+    </script>
+</body>
+</html>
